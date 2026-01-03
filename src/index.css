@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+    --color-brand-purple: #a855f7;
+    --color-brand-cyan: #06b6d4;
+    --color-dark-bg: #030014;
+}
+
+:root {
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--color-dark-bg);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Animated Star Background */
+.stars-container {
+    position: fixed;
+    
+    inset: 0;
+    background: radial-gradient(circle at center, #11001f 0%, #030014 100%);
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--duration, 3s) infinite ease-in-out;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
